@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  customer_db:
+    image: mysql:8.0 # Use a specific version for stability, e.g., mysql:8.0
+    container_name: customer_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin # Replace with a secure password
+      MYSQL_DATABASE: custumer_db
+      MYSQL_USER: customer
+      MYSQL_PASSWORD: customer_1234
+    ports:
+      - "3310:3306"
+    volumes:
+      - custumer_db:/var/lib/mysql 
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shopping_db:
+    image: mysql:8.0 
+    container_name: shopping_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin 
+      MYSQL_DATABASE: shopping_db
+      MYSQL_USER: shopping
+      MYSQL_PASSWORD: shopping_1234
+    ports:
+      - "3311:3306"
+    volumes:
+      - shopping_db:/var/lib/mysql 
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product_db:
+    image: mysql:8.0
+    container_name: product_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin 
+      MYSQL_DATABASE: product_db
+      MYSQL_USER: product
+      MYSQL_PASSWORD: product_1234
+    ports:
+      - "3312:3306" 
+    volumes:
+      - product_db:/var/lib/mysql 
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  custumer_db:
+  shopping_db:
+  product_db:
